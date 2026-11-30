@@ -6,7 +6,7 @@ import numpy as np
 import soundfile as sf
 from fastapi import FastAPI, File, HTTPException, Response, UploadFile
 
-from src import synthesize_sine
+from src import synthesize
 
 SAMPLE_RATE = 44100
 
