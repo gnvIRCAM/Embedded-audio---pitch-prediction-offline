@@ -37,6 +37,6 @@ def encode_wav(audio: np.ndarray) -> bytes:
 @app.post("/process")
 def process(file: UploadFile = File(...)):
     audio = decode_audio(file.file.read())
-    sine = synthesize_sine(audio, SAMPLE_RATE)
+    sine = synthesize(audio, SAMPLE_RATE, engine="sine")
 
     return Response(content=encode_wav(sine), media_type="audio/wav")
