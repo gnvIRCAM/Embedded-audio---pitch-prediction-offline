@@ -5,7 +5,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), basicSsl()],
   server: {
-    host: true,
-    proxy: { '/process': 'http://192.168.1.43:8000' },
+    host: '0.0.0.0',
+    port: 3000,
+    proxy: { '/process': 'http://127.0.0.1:8000' },
+    changeOrigin: true
   },
 })
